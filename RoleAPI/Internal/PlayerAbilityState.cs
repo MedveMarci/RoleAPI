@@ -1,11 +1,7 @@
-#if RueI
-using RueI.API.Elements;
-#else
 using HintServiceMeow.Core.Models.Hints;
-#endif
 using System.Collections.Generic;
 using LabApi.Features.Wrappers;
-using ProjectMER.Features.Objects;
+using MER.Features.Objects;
 using RoleAPI.API.Abilities;
 using RoleAPI.API.Roles;
 using RoleAPI.API.Schematics;
@@ -43,15 +39,9 @@ internal sealed class PlayerAbilityState
 
     internal AudioPlayer? ActiveAudioPlayer { get; set; }
 
-#if RueI
-    internal Tag AbilityHintTag { get; } = new();
-
-    internal Tag FeedbackHintTag { get; } = new();
-#else
     internal Hint? AbilityHint { get; set; }
 
     internal Hint? FeedbackHint { get; set; }
-#endif
 
     internal bool IsAnimationLocked => _isAnimationLocked;
 

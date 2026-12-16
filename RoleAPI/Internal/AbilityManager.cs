@@ -1,13 +1,8 @@
-#if RueI
-using RueI.API;
-using RueI.API.Elements;
-#else
 using System.Reflection;
 using HintServiceMeow.Core.Extension;
 using HintServiceMeow.Core.Models.Hints;
 using HintServiceMeow.Core.Models.UnityAdaptors.Parameters;
 using HintServiceMeow.Core.Utilities;
-#endif
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -16,8 +11,8 @@ using CustomPlayerEffects;
 using LabApi.Features.Wrappers;
 using NorthwoodLib.Pools;
 using PlayerRoles;
-using ProjectMER.Features;
-using ProjectMER.Features.Objects;
+using MER.Features;
+using MER.Features.Objects;
 using RoleAPI.API.Abilities;
 using RoleAPI.API.Audio;
 using RoleAPI.API.Roles;
@@ -34,9 +29,7 @@ namespace RoleAPI.Internal;
 internal static class AbilityManager
 {
     private static readonly Dictionary<AbilityBase, AbilityKeybindSetting> RegisteredKeybinds = new();
-#if !RueI
     private static readonly string HintGroupName = Assembly.GetExecutingAssembly().FullName;
-#endif
 
     private static readonly Dictionary<RoleTypeId, VanillaRoleBinding> VanillaBindings = new();
 
@@ -340,14 +333,6 @@ internal static class AbilityManager
 
     private static void SetupHint(Player player, PlayerAbilityState state)
     {
-#if RueI
-        RoleApiConfig cfg = Cfg;
-        DynamicElement element = new(cfg.AbilityHintPosition, () => BuildAbilityHintText(player, state))
-        {
-            UpdateInterval = TimeSpan.FromSeconds(1)
-        };
-        RueDisplay.Get(player.ReferenceHub).Show(state.AbilityHintTag, element);
-#else
         RoleApiConfig cfg = Cfg;
         Hint hint = new()
         {
@@ -366,14 +351,10 @@ internal static class AbilityManager
 
         state.AbilityHint = hint;
         PlayerDisplay.Get(player).AddHint(hint, HintGroupName);
-#endif
     }
 
     private static void RebuildHint(Player player, PlayerAbilityState state)
     {
-#if RueI
-        RueDisplay.Get(player.ReferenceHub).Remove(state.AbilityHintTag);
-#else
         if (state.AbilityHint != null)
         {
             try
@@ -387,7 +368,6 @@ internal static class AbilityManager
 
             state.AbilityHint = null;
         }
-#endif
 
         if (state.Abilities.Count > 0)
             SetupHint(player, state);
@@ -460,13 +440,6 @@ internal static class AbilityManager
 
     private static void ShowFeedbackHint(Player player, string text)
     {
-#if RueI
-        BasicElement element = new(Cfg.FeedbackHintPosition, text);
-        if (PlayerAbilityState.TryGet(player, out PlayerAbilityState? state) && state != null)
-            RueDisplay.Get(player.ReferenceHub).Show(state.FeedbackHintTag, element, 5f);
-        else
-            RueDisplay.Get(player.ReferenceHub).Show(element, 5f);
-#else
         if (PlayerAbilityState.TryGet(player, out PlayerAbilityState? state) && state != null)
         {
             if (state.FeedbackHint != null)
@@ -487,7 +460,6 @@ internal static class AbilityManager
             Hint hint = new() { Text = text };
             PlayerDisplay.Get(player).ShowHint(hint, 5);
         }
-#endif
     }
 
     private static void ShowFailHint(Player player, string message)
@@ -522,18 +494,6 @@ internal static class AbilityManager
             state.ActiveAudioPlayer = null;
         }
 
-#if RueI
-        try
-        {
-            RueDisplay display = RueDisplay.Get(player.ReferenceHub);
-            display.Remove(state.AbilityHintTag);
-            display.Remove(state.FeedbackHintTag);
-        }
-        catch
-        {
-            /* ignored — player may have disconnected */
-        }
-#else
         if (state.AbilityHint != null)
         {
             try
@@ -561,7 +521,6 @@ internal static class AbilityManager
 
             state.FeedbackHint = null;
         }
-#endif
 
         RoleSchematic? schematicConfig = state.SchematicConfig;
         if (schematicConfig?.HideCarrierModel == true)

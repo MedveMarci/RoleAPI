@@ -42,7 +42,7 @@ public class MyCustomRole : UcrRoleBase
     /// The schematic attached to players with this role
     public override RoleSchematic? Schematic { get; } = new RoleSchematic
     {
-        Name = "custodian_model",          // ProjectMER schematic name
+        Name = "custodian_model",          // MapEditorReborn schematic name
         PositionOffset = Vector3.zero,
         RotationOffset = Vector3.zero,
         HideCarrierModel = true,           // Applies Fade(255) effect, hiding the player model
@@ -212,7 +212,7 @@ protected override void OnExecute(AbilityExecutionContext ctx)
 ```csharp
 public override RoleSchematic? Schematic { get; } = new RoleSchematic
 {
-    Name = "my_schematic",               // Required: ProjectMER schematic name
+    Name = "my_schematic",               // Required: MapEditorReborn schematic name
     PositionOffset = Vector3.zero,       // Position offset relative to player
     RotationOffset = Vector3.zero,       // Euler rotation offset relative to player facing
     HideCarrierModel = true,             // Applies Fade(255), hiding the player model
@@ -245,7 +245,7 @@ Players automatically see a persistent hint showing all their abilities:
 | `⚠ Message`   | Condition not met               |
 | `⟳ Busy`       | Animation lock is active        |
 
-The HUD updates dynamically via the configured hint backend.
+The HUD updates dynamically through HintServiceMeow.
 
 ---
 
@@ -531,7 +531,7 @@ public class ShadowStepAbility : AbilityBase
 
 | Property           | Type      | Description                                |
 |--------------------|-----------|--------------------------------------------|
-| `Name`             | `string`  | ProjectMER schematic name                  |
+| `Name`             | `string`  | MapEditorReborn schematic name                  |
 | `PositionOffset`   | `Vector3` | Offset from player position                |
 | `RotationOffset`   | `Vector3` | Euler rotation offset relative to player   |
 | `HideCarrierModel` | `bool`    | Apply `Fade(255)` to hide the player model |

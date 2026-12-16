@@ -1,6 +1,4 @@
-#if !RueI
 using HintServiceMeow.Core.Enum;
-#endif
 
 namespace RoleAPI;
 
@@ -8,7 +6,6 @@ public class RoleApiConfig
 {
     public bool Debug { get; set; } = false;
 
-#if !RueI
     public float HintY { get; set; } = 750f;
 
     public float HintX { get; set; } = -850f;
@@ -16,11 +13,6 @@ public class RoleApiConfig
     public int HintFontSize { get; set; } = 18;
 
     public HintAlignment Alignment { get; set; } = HintAlignment.Right;
-#else
-    public float AbilityHintPosition { get; set; } = 800f;
-
-    public float FeedbackHintPosition { get; set; } = 700f;
-#endif
 
     public string HudTitle { get; set; } = "<b>── Abilities ──</b>";
 

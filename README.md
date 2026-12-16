@@ -15,7 +15,7 @@ roles:
 
 - **Abilities** — activatable via per-player Server-Specific Settings keybinds
 - **Persistent Hint UI** — persistent HUD showing ability names, cooldowns, and status
-- **Schematics** — ProjectMER schematic attached to the player, following their movement
+- **Schematics** — MapEditorReborn schematic attached to the player, following their movement
 - **Pooled Audio** — SecretLabNAudio SpeakerToy pool for ability sound effects
 - **Embedded Assets** — ship ability audio (and any other file) inside the plugin DLL instead of on disk
 
@@ -26,30 +26,22 @@ roles:
 | Dependency                                                                                        | Required | Description                                   |
 |---------------------------------------------------------------------------------------------------|----------|-----------------------------------------------|
 | [UncomplicatedCustomRoles](https://github.com/UncomplicatedCustomServer/UncomplicatedCustomRoles) | Yes      | Custom role framework RoleAPI builds on       |
-| [ProjectMER](https://github.com/Michal78900/ProjectMER)                                           | Yes      | Schematic spawning and management             |
+| [MapEditorReborn](https://github.com/Michal78900/MapEditorReborn)                                           | Yes      | Schematic spawning and management             |
 | [SecretLabNAudio](https://github.com/Axwabo/SecretLabNAudio)                                      | Yes      | Audio playback via pooled SpeakerToys         |
 | [SecretAPI](https://github.com/MedveMarci/SecretAPI)                                              | Yes      | Server-Specific Settings for ability keybinds |
+| [HintServiceMeow](https://github.com/MedveMarci/HintServiceMeow) | Yes      | Ability HUD and feedback hints                  |
 
-**Hint backend — pick one DLL variant:**
-
-| DLL variant        | Hint plugin                                                      | Notes       |
-|--------------------|------------------------------------------------------------------|-------------|
-| `RoleAPI.dll`      | [HintServiceMeow](https://github.com/MedveMarci/HintServiceMeow) | Recommended |
-| `RoleAPI-RueI.dll` | [RueI](https://github.com/pawslee/RueI)                          | Alternative |
-
-> - **Only install one RoleAPI DLL at a time.**
-> - Every dependency's installation guide can be found in their respective GitHub READMEs.
+> Every dependency's installation guide can be found in their respective GitHub READMEs.
 
 ---
 
 ## Installation (Server)
 
-1. Download from the [latest release](https://github.com/MedveMarci/RoleAPI/releases/latest):
-    - `RoleAPI.dll` *(HintServiceMeow)* **or** `RoleAPI-RueI.dll` *(RueI)* — pick one
-2. Move the chosen DLL to:
+1. Download `RoleAPI.dll` from the [latest release](https://github.com/MedveMarci/RoleAPI/releases/latest).
+2. Move the DLL to the global plugins folder.
     - Windows: `%AppData%\SCP Secret Laboratory\LabAPI\plugins\global\`
     - Linux: `~/.config/SCP Secret Laboratory/LabAPI/plugins/global/`
-3. Install all required dependencies listed above, including the matching hint plugin.
+3. Install all required dependencies listed above.
 4. Start the server — RoleAPI loads automatically with high priority.
 
 ---
@@ -91,7 +83,7 @@ public class MyCustomRole : UcrRoleBase
 
     public override RoleSchematic? Schematic { get; } = new RoleSchematic
     {
-        Name = "shadow_agent",       // ProjectMER schematic name
+        Name = "shadow_agent",       // MapEditorReborn schematic name
         HideCarrierModel = true,     // Hides the default player model
     };
 
@@ -140,5 +132,5 @@ See [DOCUMENTATION.md](DOCUMENTATION.md) for the full API reference.
 - Custom role
   framework [UncomplicatedCustomRoles](https://github.com/UncomplicatedCustomServer/UncomplicatedCustomRoles)
   by UncomplicatedCustomServer
-- Map plugin [ProjectMER](https://github.com/Michal78900/ProjectMER) by Michal78900
+- Map plugin [MapEditorReborn](https://github.com/Michal78900/MapEditorReborn) by Michal78900
 - Audio plugin [SecretLabNAudio](https://github.com/Axwabo/SecretLabNAudio) by Axwabo

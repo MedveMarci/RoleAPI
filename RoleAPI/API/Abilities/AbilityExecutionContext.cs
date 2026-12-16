@@ -1,8 +1,8 @@
 using System;
 using System.Reflection;
 using LabApi.Features.Wrappers;
-using ProjectMER.Features;
-using ProjectMER.Features.Objects;
+using MER.Features;
+using MER.Features.Objects;
 using RoleAPI.API.Audio;
 using SecretLabNAudio.Core;
 
